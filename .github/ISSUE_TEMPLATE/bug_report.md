@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug to help us improve scafctl-plugin-static
+about: Report a bug to help us improve scafctl-plugin-sleep
 labels: ["bug"]
 ---
 

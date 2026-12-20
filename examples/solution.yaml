@@ -1,0 +1,46 @@
+apiVersion: scafctl.io/v1
+kind: Solution
+
+metadata:
+  name: sleep-example
+  version: 1.0.0
+  displayName: Sleep Provider Example
+  description: Minimal example solution demonstrating the sleep provider plugin in resolver and workflow action phases.
+  category: examples
+  tags:
+    - example
+    - sleep
+    - utility
+
+bundle:
+  plugins:
+    - name: sleep
+      kind: provider
+      version: ">=0.1.0"
+
+spec:
+  resolvers:
+    shortPause:
+      description: Pause briefly during resolver evaluation
+      resolve:
+        with:
+          - provider: sleep
+            inputs:
+              duration: "10ms"
+
+  workflow:
+    actions:
+      pause:
+        description: Pause briefly during workflow execution
+        provider: sleep
+        inputs:
+          duration: "10ms"
+      report:
+        description: Report the completed sleep durations
+        dependsOn:
+          - pause
+        provider: message
+        inputs:
+          type: success
+          message:
+            expr: '"Slept " + _.shortPause.duration + " in resolver and " + __actions["pause"].results.duration + " in workflow."'
