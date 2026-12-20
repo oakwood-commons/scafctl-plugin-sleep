@@ -6,44 +6,67 @@ or pacing workflow execution.
 
 ## Installation
 
-```bash
-# Build from source
-task build
+~~~bash
+# Build from source using scafctl actions.yaml
+scafctl run action build
 
 # Or download from releases
 gh release download --repo github.com/oakwood-commons/scafctl-plugin-sleep
-```
+~~~
 
 ## Usage
 
-Register this plugin in your scafctl configuration, then reference
-the **sleep** provider in your solutions:
+Declare the `sleep` plugin in `bundle.plugins` and reference the **sleep**
+provider in resolvers or workflow actions (see [examples/solution.yaml](examples/solution.yaml)
+for a complete runnable example):
 
-```yaml
-resolvers:
-  wait-for-deploy:
-    resolve:
-      with:
-        - provider: sleep
-          inputs:
-            duration: "5s"
-```
+~~~yaml
+bundle:
+  plugins:
+    - name: sleep
+      kind: provider
+      version: ">=0.1.0"
+
+spec:
+  resolvers:
+    waitForDeploy:
+      resolve:
+        with:
+          - provider: sleep
+            inputs:
+              duration: "5s"
+~~~
+
+Validate and run the bundled example solution:
+
+~~~bash
+scafctl validate -f examples/solution.yaml
+scafctl run solution -f examples/solution.yaml
+~~~
 
 ## Development
 
-```bash
+Tasks are defined in [actions.yaml](actions.yaml) and executed with `scafctl`:
+
+~~~bash
 # Run tests
-task test
+scafctl run action test
+
+# Run tests with coverage
+scafctl run action test-cover
+
+# Check formatting (gofmt -s)
+scafctl run action format-check
 
 # Run linter
-task lint
+scafctl run action lint
 
-# Build
-task build
+# Build plugin binary
+scafctl run action build
 
-# Full CI pipeline
-task ci
-```
+# Full local CI pipeline
+scafctl run action ci
+~~~
 
 ## Contributing
 

@@ -1,12 +1,12 @@
 ---
-description: "scafctl-plugin-static: Run Go code review on recent changes. Checks for idiomatic Go, security, error handling, concurrency, and scafctl-plugin-static conventions."
+description: "scafctl-plugin-sleep: Run Go code review on recent changes. Checks for idiomatic Go, security, error handling, concurrency, and scafctl-plugin-sleep conventions."
 agent: "go-reviewer"
 ---
 Review the current Go code thoroughly. You MUST complete ALL phases below. Do not stop after finding a few issues.
 
 ## Phase 1: Automated checks
 
-1. Run `go vet ./...` and `task lint`
+1. Run `go vet ./...` and `scafctl run action lint`
 5. Run `go test -coverprofile` on **every** changed package
 6. Run `go test -race` on changed packages
 
@@ -36,13 +36,12 @@ For each changed/new file, check ALL of these categories. Do not skip any.
 - [ ] Nesting depth over 4 levels
 - [ ] Non-idiomatic Go patterns
 
-### scafctl-plugin-static conventions
-- [ ] Terminal output uses `writer.FromContext(ctx)` (never `fmt.Fprintf`)
-- [ ] Structured data uses `kvx.OutputOptions`
-- [ ] Struct tags: JSON, YAML, doc, validation present per conventions
-- [ ] Business logic is NOT in CLI commands, MCP handlers, or API packages
-- [ ] Binary name uses `settings.CliBinaryName` or `settings.Run.BinaryName`
-- [ ] No magic values (use constants or settings)
+### scafctl-plugin-sleep conventions
+- [ ] Provider contract coherence across `GetProviders`, `GetProviderDescriptor`, `ExecuteProvider`, `DescribeWhatIf`, and `ExtractDependencies`
+- [ ] Every declared capability in `Descriptor.Capabilities` has a matching entry in `Descriptor.OutputSchemas`
+- [ ] `DescribeWhatIf` and dry-run paths are side-effect-free and never sleep
+- [ ] Context cancellation stops timers (`defer timer.Stop()`) and returns promptly on `ctx.Done()`
+- [ ] No hardcoded paths or non-public references anywhere in code, docs, or examples
 
 ### Schema and documentation consistency
 - [ ] Input schemas match runtime validation
